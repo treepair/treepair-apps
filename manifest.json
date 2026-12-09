@@ -1,5 +1,49 @@
 {
   "schemaVersion": 1,
   "repository": "https://github.com/treepair/treepair-apps",
-  "apps": []
+  "apps": [
+    {
+      "id": "pomodoro",
+      "name": "Pomodoro",
+      "description": "Pomodoro timer with a focus history and statistics (trends, timeline and yearly grid).",
+      "scope": "global",
+      "preinstall": false,
+      "permissions": {
+        "storage": {
+          "kv": true,
+          "sqlite": true
+        },
+        "network": {
+          "domains": []
+        },
+        "embeds": {
+          "domains": []
+        },
+        "secrets": [],
+        "chat": {
+          "send": false
+        },
+        "terminal": {
+          "send": false
+        },
+        "agent": {
+          "promptCommands": false,
+          "tools": false
+        }
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "minHostVersion": "0.0.0",
+          "sha256": "d6fc28e2b77860b0ea5ec46f083fb7f0e14474f0e3c497e35eaf338bd4b50ced"
+        }
+      ],
+      "screenshots": [
+        "focus-running.png",
+        "statistics.png",
+        "timer.png",
+        "timers.png"
+      ]
+    }
+  ]
 }

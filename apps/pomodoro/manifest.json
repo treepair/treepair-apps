@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "pomodoro",
+  "name": "Pomodoro",
+  "shortName": "Pomodoro",
+  "version": "1.0.0",
+  "description": "Pomodoro timer with a focus history and statistics (trends, timeline and yearly grid).",
+  "scope": "global",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "permissions": {
+    "storage": { "kv": true, "sqlite": true }
+  }
+}
