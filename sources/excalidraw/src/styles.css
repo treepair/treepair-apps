@@ -1,0 +1,24 @@
+:root {
+  --bg: var(--tp-bg, #0b0c0e);
+  --surface: var(--tp-surface, #131418);
+  --text: var(--tp-text, #ebebed);
+  --muted: var(--tp-muted, #999ba3);
+  --border: var(--tp-border, rgba(255, 255, 255, 0.14));
+  --accent: var(--tp-accent, #5b7cff);
+}
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, select, input { font: inherit; color: inherit; }
+.shell { display: flex; flex-direction: column; height: 100%; }
+.bar { display: flex; align-items: center; gap: 6px; flex: none; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.bar .spacer { flex: 1; }
+.bar select, .bar input[type="text"] { height: 28px; min-width: 0; max-width: 260px; padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); }
+.bar select { width: 220px; }
+.bar button { height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 4px; background: transparent; cursor: pointer; white-space: nowrap; }
+.bar button:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.bar button:disabled { opacity: 0.5; cursor: default; }
+.bar button.danger { color: #e5534b; border-color: color-mix(in srgb, #e5534b 50%, transparent); }
+.status { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.status.error { color: #e5534b; }
+.canvas { flex: 1; min-height: 0; position: relative; }
+.message { padding: 24px; color: var(--muted); }

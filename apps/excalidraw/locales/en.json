@@ -1,0 +1,18 @@
+{
+  "drawings": "Drawings of this project",
+  "untitled": "Untitled drawing",
+  "newDrawing": "New drawing",
+  "rename": "Rename",
+  "delete": "Delete",
+  "confirmDelete": "Delete this drawing",
+  "cancel": "Cancel",
+  "import": "Import…",
+  "saveAs": "Save as…",
+  "saved": "Saved",
+  "saving": "Saving…",
+  "fileSaved": "File saved",
+  "saveFailed": "Could not save the drawing.",
+  "loadFailed": "Could not open the drawings.",
+  "importFailed": "Could not read this file.",
+  "imageTooLarge": "An image is too large to store (up to {mb} MB)."
+}

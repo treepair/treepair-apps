@@ -44,6 +44,47 @@
         "timer.png",
         "timers.png"
       ]
+    },
+    {
+      "id": "excalidraw",
+      "name": "Excalidraw",
+      "description": "Hand-drawn whiteboard saved per project, with import and export of .excalidraw files.",
+      "scope": "workspace",
+      "preinstall": false,
+      "permissions": {
+        "storage": {
+          "kv": true,
+          "sqlite": true
+        },
+        "network": {
+          "domains": []
+        },
+        "embeds": {
+          "domains": []
+        },
+        "secrets": [],
+        "chat": {
+          "send": false
+        },
+        "terminal": {
+          "send": false
+        },
+        "agent": {
+          "promptCommands": false,
+          "tools": false
+        }
+      },
+      "releases": [
+        {
+          "version": "1.0.0",
+          "minHostVersion": "0.0.0",
+          "sha256": "50d264fe9c14c76c034f3674296983c89a3a2f9f2fa7f293ecc2e62713992aed"
+        }
+      ],
+      "screenshots": [
+        "diagram.png",
+        "properties.png"
+      ]
     }
   ]
 }

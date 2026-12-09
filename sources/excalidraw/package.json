@@ -1,0 +1,18 @@
+{
+  "name": "treepair-app-excalidraw-source",
+  "private": true,
+  "type": "module",
+  "description": "Build recipe for apps/excalidraw: bundles Excalidraw into static files with no network access.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "6.4.1"
+  }
+}

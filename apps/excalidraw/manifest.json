@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "shortName": "Excalidraw",
+  "version": "1.0.0",
+  "description": "Hand-drawn whiteboard saved per project, with import and export of .excalidraw files.",
+  "scope": "workspace",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "permissions": {
+    "storage": { "kv": true, "sqlite": true }
+  }
+}

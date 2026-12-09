@@ -1,0 +1,18 @@
+{
+  "drawings": "Dibujos de este proyecto",
+  "untitled": "Dibujo sin título",
+  "newDrawing": "Nuevo dibujo",
+  "rename": "Renombrar",
+  "delete": "Eliminar",
+  "confirmDelete": "Eliminar este dibujo",
+  "cancel": "Cancelar",
+  "import": "Importar…",
+  "saveAs": "Guardar como…",
+  "saved": "Guardado",
+  "saving": "Guardando…",
+  "fileSaved": "Archivo guardado",
+  "saveFailed": "No se pudo guardar el dibujo.",
+  "loadFailed": "No se pudieron abrir los dibujos.",
+  "importFailed": "No se pudo leer este archivo.",
+  "imageTooLarge": "Una imagen es demasiado grande para guardarla (hasta {mb} MB)."
+}
