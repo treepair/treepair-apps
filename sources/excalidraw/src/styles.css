@@ -13,7 +13,10 @@ button, select, input { font: inherit; color: inherit; }
 .bar { display: flex; align-items: center; gap: 6px; flex: none; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--border); }
 .bar .spacer { flex: 1; }
 .bar select, .bar input[type="text"] { height: 28px; min-width: 0; max-width: 260px; padding: 0 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); }
-.bar select { width: 220px; }
+.bar select { width: 240px; padding-right: 54px; }
+.bar .picker { position: relative; display: inline-flex; align-items: center; }
+.bar .picker .trash { position: absolute; right: 26px; top: 2px; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; color: var(--muted); }
+.bar .picker .trash:hover:not(:disabled) { color: #e5534b; }
 .bar button { height: 28px; padding: 0 10px; border: 1px solid var(--border); border-radius: 4px; background: transparent; cursor: pointer; white-space: nowrap; }
 .bar button:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 8%, transparent); }
 .bar button:disabled { opacity: 0.5; cursor: default; }

@@ -173,12 +173,13 @@ export function App() {
     <div className="bar">
       {renaming
         ? <input type="text" autoFocus aria-label={t("rename")} value={renaming.name} maxLength={80} onFocus={event => event.target.select()} onChange={event => setRenaming({ ...renaming, name: event.target.value })} onBlur={() => finishRename(true)} onKeyDown={event => { if (event.key === "Enter") finishRename(true); if (event.key === "Escape") finishRename(false); }} />
-        : <select aria-label={t("drawings")} value={currentId} onChange={event => open(event.target.value)}>{drawings.map(item => <option key={item.id} value={item.id}>{displayName(item)}</option>)}</select>}
-      <button type="button" onClick={createDrawing}>{t("newDrawing")}</button>
+        : <span className="picker">
+          <select aria-label={t("drawings")} value={currentId} onChange={event => open(event.target.value)}>{drawings.map(item => <option key={item.id} value={item.id}>{displayName(item)}</option>)}</select>
+          <button type="button" className="trash" aria-label={t("delete")} title={t("delete")} onClick={() => setConfirmingDelete(true)}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /><path d="M10 11v6M14 11v6" /></svg></button>
+        </span>}
       <button type="button" onClick={() => setRenaming({ id: currentId, name: current.name })}>{t("rename")}</button>
-      {confirmingDelete
-        ? <><button type="button" className="danger" onClick={removeDrawing}>{t("confirmDelete")}</button><button type="button" onClick={() => setConfirmingDelete(false)}>{t("cancel")}</button></>
-        : <button type="button" className="danger" onClick={() => setConfirmingDelete(true)}>{t("delete")}</button>}
+      <button type="button" onClick={createDrawing}>{t("newDrawing")}</button>
+      {confirmingDelete && <><button type="button" className="danger" onClick={removeDrawing}>{t("confirmDelete")}</button><button type="button" onClick={() => setConfirmingDelete(false)}>{t("cancel")}</button></>}
       <span className="spacer" />
       <span className={`status${status.error ? " error" : ""}`} role="status">{t(status.key, { mb: MAX_IMAGE_BYTES / 1048576 })}</span>
       <button type="button" onClick={() => fileInput.current.click()}>{t("import")}</button>
