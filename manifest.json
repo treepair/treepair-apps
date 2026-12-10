@@ -48,7 +48,7 @@
     {
       "id": "excalidraw",
       "name": "Excalidraw",
-      "description": "Hand-drawn whiteboard saved per project, with import and export of .excalidraw files.",
+      "description": "Hand-drawn whiteboard that saves each drawing as an .excalidraw file in the project, with import and export.",
       "scope": "workspace",
       "preinstall": false,
       "permissions": {
@@ -76,9 +76,9 @@
       },
       "releases": [
         {
-          "version": "1.0.0",
+          "version": "1.1.0",
           "minHostVersion": "0.0.0",
-          "sha256": "50d264fe9c14c76c034f3674296983c89a3a2f9f2fa7f293ecc2e62713992aed"
+          "sha256": "2c287a089e46699c9b34b5d4b7a59a9dda77fd11dc93552415aa97e40d354825"
         }
       ],
       "screenshots": [

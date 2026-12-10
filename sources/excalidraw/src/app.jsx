@@ -2,13 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Excalidraw, getSceneVersion, loadFromBlob, serializeAsJSON } from "@excalidraw/excalidraw";
 import { setLanguage, t } from "./i18n.js";
 import { saveFile } from "./save-file.js";
-import { openSceneStore } from "./storage/scene-store.js";
-import { ImageTooLargeError, MAX_IMAGE_BYTES } from "./storage/sqlite-scene-store.js";
+import { ImageTooLargeError, MAX_IMAGE_BYTES, createFileSceneStore } from "./storage/scene-store.js";
 
 const SAVE_DELAY_MS = 700;
 const EXCALIDRAW_LANGUAGES = { en: "en", es: "es-ES", "pt-BR": "pt-BR" };
 const treepair = window.treepair;
-const store = openSceneStore(treepair);
+const store = createFileSceneStore(treepair);
 
 const displayName = drawing => drawing?.name || t("untitled");
 const keptAppState = appState => ({ viewBackgroundColor: appState.viewBackgroundColor, scrollX: appState.scrollX, scrollY: appState.scrollY, zoom: appState.zoom });
@@ -128,8 +127,9 @@ export function App() {
     setRenaming(null);
     if (!save || !target) return;
     try {
-      await store.rename(target.id, target.name.trim());
-      await refresh(target.id);
+      await flush();
+      const { id } = await store.rename(target.id, target.name.trim());
+      await open(await refresh(id));
     } catch (error) { fail(error); }
   }
 
@@ -159,9 +159,9 @@ export function App() {
       const loaded = await loadFromBlob(file, null, null);
       await flush();
       const created = await store.create();
-      await store.rename(created.id, file.name.replace(/\.(excalidraw|json)$/i, ""));
       await store.write(created.id, { elements: loaded.elements, appState: keptAppState(loaded.appState), files: loaded.files });
-      await open(await refresh(created.id));
+      const { id } = await store.rename(created.id, file.name.replace(/\.(excalidraw|json)$/i, ""));
+      await open(await refresh(id));
     } catch (error) { fail(error, "importFailed"); }
   }
 

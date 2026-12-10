@@ -3,12 +3,23 @@
   "id": "excalidraw",
   "name": "Excalidraw",
   "shortName": "Excalidraw",
-  "version": "1.0.0",
-  "description": "Hand-drawn whiteboard saved per project, with import and export of .excalidraw files.",
+  "version": "1.1.0",
+  "description": "Hand-drawn whiteboard that saves each drawing as an .excalidraw file in the project, with import and export.",
   "scope": "workspace",
   "entry": "index.html",
   "icon": "icon.svg",
   "permissions": {
-    "storage": { "kv": true, "sqlite": true }
+    "storage": {
+      "kv": true,
+      "sqlite": true,
+      "files": {
+        "extensions": [
+          ".excalidraw"
+        ],
+        "maxFileBytes": 26214400,
+        "maxTotalBytes": 209715200,
+        "maxFiles": 500
+      }
+    }
   }
 }
