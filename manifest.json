@@ -54,7 +54,15 @@
       "permissions": {
         "storage": {
           "kv": true,
-          "sqlite": true
+          "sqlite": true,
+          "files": {
+            "extensions": [
+              ".excalidraw"
+            ],
+            "maxFileBytes": 26214400,
+            "maxTotalBytes": 209715200,
+            "maxFiles": 500
+          }
         },
         "network": {
           "domains": []

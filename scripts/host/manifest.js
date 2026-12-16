@@ -80,6 +80,39 @@ function assertOptionalBoolean(obj, key, field) {
   return obj[key];
 }
 
+// Extensions a workspace app may store in the project folder: plain data formats only, never anything the host or a browser would execute.
+const FILE_EXTENSIONS = new Set([".excalidraw", ".json", ".txt", ".md", ".csv"]);
+const FILE_LIMITS = {
+  maxFileBytes: { default: 5 * 1024 * 1024, max: 25 * 1024 * 1024 },
+  maxTotalBytes: { default: 50 * 1024 * 1024, max: 500 * 1024 * 1024 },
+  maxFiles: { default: 200, max: 2000 },
+};
+
+function validateFilesPermission(raw) {
+  if (raw === undefined) return null;
+  if (!isPlainObject(raw)) throw new Error("permissions.storage.files must be an object");
+  if (!Array.isArray(raw.extensions) || raw.extensions.length === 0 || raw.extensions.length > FILE_EXTENSIONS.size) {
+    throw new Error("permissions.storage.files.extensions must be a non-empty list");
+  }
+  const extensions = [];
+  for (const entry of raw.extensions) {
+    if (typeof entry !== "string" || !FILE_EXTENSIONS.has(entry)) {
+      throw new Error(`permissions.storage.files.extensions has an extension that is not allowed: ${String(entry).slice(0, 20)}`);
+    }
+    if (!extensions.includes(entry)) extensions.push(entry);
+  }
+  const files = { extensions };
+  for (const [key, limit] of Object.entries(FILE_LIMITS)) {
+    const value = raw[key] === undefined ? limit.default : raw[key];
+    if (!Number.isSafeInteger(value) || value < 1 || value > limit.max) {
+      throw new Error(`permissions.storage.files.${key} must be an integer between 1 and ${limit.max}`);
+    }
+    files[key] = value;
+  }
+  if (files.maxFileBytes > files.maxTotalBytes) throw new Error("permissions.storage.files.maxFileBytes must not exceed maxTotalBytes");
+  return files;
+}
+
 function validatePermissions(rawPermissions) {
   if (rawPermissions !== undefined && !isPlainObject(rawPermissions)) {
     throw new Error("permissions must be an object");
@@ -128,10 +161,12 @@ function validatePermissions(rawPermissions) {
   const agentRaw = perms.agent === undefined ? {} : perms.agent;
   if (!isPlainObject(agentRaw)) throw new Error("permissions.agent must be an object");
 
+  const files = validateFilesPermission(storageRaw.files);
   return {
     storage: {
       kv: assertOptionalBoolean(storageRaw, "kv", "permissions.storage"),
       sqlite: assertOptionalBoolean(storageRaw, "sqlite", "permissions.storage"),
+      ...(files ? { files } : {}),
     },
     network: { domains: networkDomains },
     embeds: { domains: embedDomains },
@@ -248,6 +283,7 @@ function validateManifest(raw) {
   }
 
   const permissions = validatePermissions(raw.permissions);
+  if (permissions.storage.files && raw.scope !== "workspace") throw new Error("permissions.storage.files requires the workspace scope");
   const promptCommands = validatePromptCommands(raw.promptCommands, permissions.agent.promptCommands);
   const agent = validateAgentConfig(raw.agent, permissions.agent.tools);
 
@@ -287,6 +323,16 @@ function diffPermissions(oldPerms, newPerms) {
 
   if (!prev.storage.kv && next.storage.kv) added.push("storage.kv");
   if (!prev.storage.sqlite && next.storage.sqlite) added.push("storage.sqlite");
+
+  const prevFiles = prev.storage.files;
+  const nextFiles = next.storage.files;
+  if (nextFiles) {
+    if (!prevFiles) added.push("storage.files");
+    for (const extension of nextFiles.extensions) {
+      if (prevFiles && !prevFiles.extensions.includes(extension)) added.push(`storage.files:${extension}`);
+    }
+    if (prevFiles && Object.keys(FILE_LIMITS).some(key => nextFiles[key] > prevFiles[key])) added.push("storage.files:quota");
+  }
 
   const prevNet = new Set(prev.network.domains);
   for (const domain of next.network.domains) {
